@@ -18,6 +18,10 @@
 	<!-- Set severity to 1 to see everything that isn't effectively turned off. -->
 	<arg name="severity" value="1" />
 
+	<!-- Check for PHP cross-version compatibility. -->
+	<config name="testVersion" value="8.2-" />
+	<rule ref="PHPCompatibilityWP" />
+
 	<rule ref="WordPress">
 
 		<!-- Allow slash-delimited hook names. -->
@@ -40,11 +44,24 @@
 		<exclude name="Squiz.Commenting.VariableComment.SinceTagNotAllowed" />
 		<exclude name="Universal.ControlStructures.DisallowLonelyIf.Found" />
 
+		<!-- Allow PHP 8.6 trim characters. -->
+		<exclude name="PHPCompatibility.ParameterValues.NewTrimCharactersDefault.NotSet" />
+
 	</rule>
 
+	<!-- WordPress text domain. -->
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" value="wpcv-woo-civi-integration" />
+		</properties>
+	</rule>
+
+	<!-- Allow CiviCRM capabilities. -->
+	<rule ref="WordPress.WP.Capabilities">
+		<properties>
+			<property name="custom_capabilities" type="array">
+				<element value="access_civicrm" />
+			</property>
 		</properties>
 	</rule>
 
