@@ -34,6 +34,36 @@
 // Exit if accessed directly.
 defined( 'ABSPATH' ) || exit;
 
+// Set plugin version here.
+define( 'WPCV_WOO_CIVI_VERSION', '3.1.6a' );
+
+// Store reference to this file.
+if ( ! defined( 'WPCV_WOO_CIVI_FILE' ) ) {
+	define( 'WPCV_WOO_CIVI_FILE', __FILE__ );
+}
+
+// Store URL to this plugin's directory.
+if ( ! defined( 'WPCV_WOO_CIVI_URL' ) ) {
+	define( 'WPCV_WOO_CIVI_URL', plugin_dir_url( WPCV_WOO_CIVI_FILE ) );
+}
+
+// Store path to this plugin's directory.
+if ( ! defined( 'WPCV_WOO_CIVI_PATH' ) ) {
+	define( 'WPCV_WOO_CIVI_PATH', plugin_dir_path( WPCV_WOO_CIVI_FILE ) );
+}
+
+/*
+ * Set production debug flag.
+ *
+ * Setting this to true will write to the log even when WP_DEBUG is off, for example in
+ * production environments. This setting is ignored when WP_DEBUG is on.
+ *
+ * Set this and WP_DEBUG to "true" for Wellow Brook development.
+ */
+if ( ! defined( 'WPCV_WOO_CIVI_DEBUG' ) ) {
+	define( 'WPCV_WOO_CIVI_DEBUG', false );
+}
+
 /**
  * Plugin bootstrap class.
  *
@@ -219,9 +249,6 @@ class WPCV_Woo_Civi {
 			// Instantiate.
 			self::$instance = new WPCV_Woo_Civi();
 
-			// Always define constants.
-			self::define_constants();
-
 			// Register CiviCRM configuration.
 			self::register_config_hooks();
 
@@ -276,20 +303,6 @@ class WPCV_Woo_Civi {
 		 * @since 2.0
 		 */
 		do_action( 'wpcv_woo_civi/loaded' );
-
-	}
-
-	/**
-	 * Define plugin constants.
-	 *
-	 * @since 2.0
-	 */
-	private static function define_constants() {
-
-		define( 'WPCV_WOO_CIVI_VERSION', '3.1.6a' );
-		define( 'WPCV_WOO_CIVI_FILE', __FILE__ );
-		define( 'WPCV_WOO_CIVI_URL', plugin_dir_url( WPCV_WOO_CIVI_FILE ) );
-		define( 'WPCV_WOO_CIVI_PATH', plugin_dir_path( WPCV_WOO_CIVI_FILE ) );
 
 	}
 
@@ -682,8 +695,9 @@ class WPCV_Woo_Civi {
 	 */
 	public function log_error( $data = [] ) {
 
-		// Skip if not debugging.
-		if ( ! defined( 'WPCV_WOO_CIVI_DEBUG' ) || true !== WPCV_WOO_CIVI_DEBUG ) {
+		// Skip if not debugging in production, but allow if WP_DEBUG is on.
+		$wp_debugging = defined( 'WP_DEBUG' ) && WP_DEBUG;
+		if ( WPCV_WOO_CIVI_DEBUG === false && ! $wp_debugging ) {
 			return;
 		}
 
