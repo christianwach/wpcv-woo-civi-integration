@@ -52,7 +52,9 @@
 	<!-- WordPress text domain. -->
 	<rule ref="WordPress.WP.I18n">
 		<properties>
-			<property name="text_domain" value="wpcv-woo-civi-integration" />
+			<property name="text_domain" type="array">
+				<element value="wpcv-woo-civi-integration" />
+			</property>
 		</properties>
 	</rule>
 
